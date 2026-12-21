@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/mm2-formats", "crates/mm2-course", "crates/mm2-indeo", "crates/mm2-physics", "crates/mm2-tools", "crates/mm2-viewer", "crates/mm2-launcher", "crates/mm2-settings", "crates/mm2-webtools", "crates/mm2-preview", "crates/mm2-dplay", "crates/mm2-unity-bridge"]
+
+[workspace.package]
+version = "0.6.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+# Smaller, quicker release builds: symbols stripped, and the whole program
+# optimised as one at link time (about a third smaller than before, and
+# a little faster). CI's test runs turn the link-time work off to stay
+# quick (.github/workflows/ci.yml).
+[profile.release]
+strip = true
+lto = "fat"
+codegen-units = 1
+
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/punitr2007/wgpu.git", rev = "af81bd94b3177671983af11775a916b41d81e0c8" }
+wgpu-types = { git = "https://github.com/punitr2007/wgpu.git", rev = "af81bd94b3177671983af11775a916b41d81e0c8" }
+naga = { git = "https://github.com/punitr2007/wgpu.git", rev = "af81bd94b3177671983af11775a916b41d81e0c8" }
+naga-types = { git = "https://github.com/punitr2007/wgpu.git", rev = "af81bd94b3177671983af11775a916b41d81e0c8" }
+wgpu-naga-bridge = { git = "https://github.com/punitr2007/wgpu.git", rev = "af81bd94b3177671983af11775a916b41d81e0c8" }
